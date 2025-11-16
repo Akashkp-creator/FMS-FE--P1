@@ -1,0 +1,16 @@
+/* @media (max-width: 768px) {
+  .pageContent {
+    margin-top: 75px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageContent {
+    margin-top: 85px;
+  }
+} */
+/* .all {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+} */
+@import "tailwindcss";
+@plugin "daisyui";

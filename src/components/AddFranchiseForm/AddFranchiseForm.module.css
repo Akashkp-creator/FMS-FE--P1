@@ -1,0 +1,373 @@
+/* src/components/AddFranchiseForm.module.css */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.103),
+    transparent
+  );
+  /* background: rgba(255, 255, 255, 0.3); */
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.input {
+  width: 97%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  /* background: white; */
+  font-family: inherit;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.input::placeholder {
+  color: #9ca3af;
+}
+
+.inputRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.mapContainer {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin: 1rem 0;
+}
+
+/* Leaflet Map Customization */
+.mapContainer :global(.leaflet-container) {
+  height: 300px;
+  border-radius: 12px;
+  font-family: inherit;
+  background: #f8fafc;
+}
+
+.mapContainer :global(.leaflet-popup-content-wrapper) {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mapContainer :global(.leaflet-popup-content) {
+  margin: 12px 16px;
+  font-size: 0.9rem;
+  color: #374151;
+  font-family: inherit;
+}
+
+.mapContainer :global(.leaflet-control-zoom) {
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mapContainer :global(.leaflet-control-zoom a) {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #667eea;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.mapContainer :global(.leaflet-control-zoom a:hover) {
+  background: #667eea;
+  color: white;
+  transform: scale(1.05);
+}
+
+.mapContainer :global(.leaflet-bar) {
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+  background: linear-gradient(135deg, #d1b518, #ffed4a);
+  border: none;
+  border-radius: 8px;
+  /* color: white; */
+  color: #2d3748;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.submitButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.submitButton:active {
+  transform: translateY(0);
+}
+
+.submitButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Location Info Display */
+.locationInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  color: #0369a1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 1rem;
+}
+
+.locationInfo svg {
+  color: #0284c7;
+  flex-shrink: 0;
+}
+
+/* Form Sections */
+.formSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sectionTitle svg {
+  color: #667eea;
+}
+
+/* Input Group */
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-weight: 500;
+  color: #374151;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Revenue Share Input */
+.revenueInput {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.revenueInput .input {
+  padding-right: 2.5rem;
+}
+
+.percentSymbol {
+  position: absolute;
+  right: 1rem;
+  color: #64748b;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+/* Loading State */
+.loadingSpinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Form Validation */
+.input:invalid:not(:focus):not(:placeholder-shown) {
+  border-color: #f56565;
+  background: #fef5f5;
+}
+
+.input:valid:not(:focus):not(:placeholder-shown) {
+  border-color: #48bb78;
+  background: #f0fff4;
+}
+
+/* Required Field Indicator */
+.label span:after {
+  content: " *";
+  color: #ef4444;
+}
+
+.label span:has(+ .input:optional):after {
+  content: "";
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .form {
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+
+  .inputRow {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .mapContainer :global(.leaflet-container) {
+    height: 250px;
+  }
+
+  .submitButton {
+    width: 100%;
+    padding: 1rem 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .form {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .input {
+    padding: 0.625rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .mapContainer :global(.leaflet-container) {
+    height: 200px;
+  }
+
+  .locationInfo {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .form {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+  }
+
+  .input {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+
+  .input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+  }
+
+  .input::placeholder {
+    color: #64748b;
+  }
+
+  .mapContainer :global(.leaflet-container) {
+    background: #1e293b;
+  }
+
+  .mapContainer :global(.leaflet-popup-content-wrapper) {
+    background: rgba(30, 41, 59, 0.95);
+    color: #e2e8f0;
+  }
+
+  .mapContainer :global(.leaflet-control-zoom a) {
+    background: rgba(30, 41, 59, 0.95);
+    color: #667eea;
+    border-color: #334155;
+  }
+
+  .locationInfo {
+    background: linear-gradient(135deg, #1e3a8a, #1e40af);
+    border-color: #3b82f6;
+    color: #dbeafe;
+  }
+
+  .locationInfo svg {
+    color: #60a5fa;
+  }
+
+  .sectionTitle {
+    color: #e2e8f0;
+  }
+
+  .label {
+    color: #cbd5e1;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .form {
+    background: white !important;
+    color: black !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+  }
+
+  .mapContainer {
+    break-inside: avoid;
+  }
+
+  .submitButton {
+    display: none !important;
+  }
+}
