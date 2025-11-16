@@ -26,6 +26,7 @@
 // }
 
 // export default App;
+// comment name correction
 import { RouterProvider } from "react-router-dom";
 import { Provider } from "react-redux";
 import store from "./features/store";
